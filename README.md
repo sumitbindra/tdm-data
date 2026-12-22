@@ -4,9 +4,10 @@ Copies of public files from the U.S. Census Bureau, kept in one place so that
 software that builds travel-model regions can fetch them dependably.
 
 The files are attached to the release
-[`acs2022`](https://github.com/sumitbindra/tdm-data/releases/tag/acs2022). They
-are not in the git tree. [`MANIFEST.csv`](MANIFEST.csv) lists each one with its
-size, its SHA-256 checksum, the address it was copied from and the date.
+[`acs2022`](https://github.com/sumitbindra/tdm-data/releases/tag/acs2022). Only
+the small tables made here are also in the git tree (`tables/`).
+[`MANIFEST.csv`](MANIFEST.csv) lists every file with its size, its SHA-256
+checksum, the address it was copied from and the date.
 
 ## What is here
 
@@ -43,6 +44,20 @@ row for every block group of a state (`<state>` is the state's two-digit
 number). `GEOID` is the block group's code. Every other column is one count,
 under the Census Bureau's own code for it, as the Data API returned it (a count
 the API left empty is written 0). Nothing is recalculated.
+
+## How the release is made
+
+`publish.py` fetches every file listed in `MANIFEST.csv` from the address the
+Census Bureau publishes it at, takes the tables from `tables/`, checks each
+file against its listed size and checksum, and attaches the files to the
+release. Nothing is attached unless every file passes.
+
+The workflow "Publish the copy" runs it: Actions tab, Publish the copy, Run
+workflow. It can be run again at any time. A file the release already holds as
+listed is left alone.
+
+To check the files yourself without attaching anything, run
+`python publish.py --no-upload`. It needs Python 3.9 or later and nothing else.
 
 ## Gaps
 
