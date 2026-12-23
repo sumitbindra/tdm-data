@@ -1,0 +1,817 @@
+{
+ "made": "2026-12-23",
+ "source": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_Current/FeatureServer/0",
+ "layer": "HPMS_National_2024_FullJoin",
+ "source_last_changed": "2026-11-03",
+ "sections_kept": "AADT>0",
+ "columns": [
+  "data_year",
+  "state_id",
+  "county_id",
+  "route_id",
+  "begin_point",
+  "end_point",
+  "f_system",
+  "facility_type",
+  "nhs",
+  "urban_id",
+  "routenumber",
+  "routename",
+  "routesigning",
+  "routequalifier",
+  "through_lanes",
+  "speed_limit",
+  "access_control",
+  "aadt",
+  "aadt_vd",
+  "aadt_single_unit",
+  "aadt_combination",
+  "k_factor",
+  "dir_factor",
+  "geometry"
+ ],
+ "rows": 10680545,
+ "states": {
+  "01": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__01.parquet",
+   "rows": 184414,
+   "extent": [
+    -88.46889,
+    30.22926,
+    -84.96233,
+    35.00661
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 25455365,
+   "sha256": "4ba948f83aeaec37191a287c1ca51e44ba8f304d67ea288ddb12ab1bc731bee2"
+  },
+  "02": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__02.parquet",
+   "rows": 30719,
+   "extent": [
+    -166.55955,
+    53.87155,
+    -131.46752,
+    71.33922
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 6680386,
+   "sha256": "c25e0aba84df40e5901dd2df4b35d39daf414cd3f052403ea687523d26bcd6f8"
+  },
+  "04": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__04.parquet",
+   "rows": 149859,
+   "extent": [
+    -114.79606,
+    31.33278,
+    -109.0451,
+    37.01594
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 10250244,
+   "sha256": "8054555f621de8375e15f44456a4485582107b3fb02127de17dba352d3a348b7"
+  },
+  "05": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__05.parquet",
+   "rows": 90003,
+   "extent": [
+    -94.60547,
+    33.00492,
+    -89.73301,
+    36.49965
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 11120880,
+   "sha256": "a30f65b4bbe89bc946e03e56756c6cdf172a47c51d3d84419d604cd76399ba8d"
+  },
+  "06": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__06.parquet",
+   "rows": 463598,
+   "extent": [
+    -124.4027,
+    32.54361,
+    -114.13489,
+    42.00547
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 31847303,
+   "sha256": "daffa878d7750b1623ffb6df1ad856f4ec804bb5b4b596f3eac93d7de664f010"
+  },
+  "08": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__08.parquet",
+   "rows": 131297,
+   "extent": [
+    -109.0602,
+    36.99296,
+    -102.0418,
+    41.00322
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 7221602,
+   "sha256": "2674bdc0a6c31addeacc89ed8b0c76e87f7080f0220582377c21642ad086578b"
+  },
+  "09": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__09.parquet",
+   "rows": 45698,
+   "extent": [
+    -73.71783,
+    40.99437,
+    -71.7888,
+    42.05044
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 5340818,
+   "sha256": "9d73f61272396edfc546fbac5363a2954848c16ad41225536790c9ddb6610b00"
+  },
+  "10": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__10.parquet",
+   "rows": 46885,
+   "extent": [
+    -75.78896,
+    38.45103,
+    -75.05037,
+    39.83982
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 2493863,
+   "sha256": "4ccfafccbf478535cf0be3001adb3a56f7804438c3b8d965ec7199d583eda708"
+  },
+  "11": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__11.parquet",
+   "rows": 10851,
+   "extent": [
+    -77.11664,
+    38.79323,
+    -76.90953,
+    38.99236
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 724544,
+   "sha256": "0f2f40e2a147bd00285ce989d908fc676229d1a56a1a8c2e7d05bf3776e56eda"
+  },
+  "12": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__12.parquet",
+   "rows": 187411,
+   "extent": [
+    -87.58263,
+    24.54658,
+    -80.03322,
+    31.00077
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 10746420,
+   "sha256": "aeaf2a0409ecf8f6ddc317893b6fc81cfb656066a64d9f79975cae4c28913b02"
+  },
+  "13": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__13.parquet",
+   "rows": 498214,
+   "extent": [
+    -85.60391,
+    30.35979,
+    -80.84109,
+    34.99903
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 68215231,
+   "sha256": "f6f406e7d541d0c86255721749e4b5d711fe70960e8da2a94e65a803df0ab35c"
+  },
+  "15": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__15.parquet",
+   "rows": 90476,
+   "extent": [
+    -159.77981,
+    19.03469,
+    -154.8348,
+    22.22779
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 3811327,
+   "sha256": "a42c53981ec33be0515c33ec370bb9ee5ba15d94f4085739d156c51d3c6edcc5"
+  },
+  "16": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__16.parquet",
+   "rows": 85982,
+   "extent": [
+    -117.23139,
+    41.99174,
+    -111.04358,
+    49.00086
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 7882367,
+   "sha256": "2455ad15c949d7882341566391c77d09a066066ba72848e7f3020d9dc79de827"
+  },
+  "17": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__17.parquet",
+   "rows": 174585,
+   "extent": [
+    -91.44585,
+    36.97875,
+    -87.51918,
+    42.50822
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 10253729,
+   "sha256": "d9c4af836b473245e58ac8aa152e99b740b8f694b4717297a351d948b98e91f6"
+  },
+  "18": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__18.parquet",
+   "rows": 369006,
+   "extent": [
+    -88.03619,
+    37.78257,
+    -84.79159,
+    41.76056
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 19389721,
+   "sha256": "647b4ff26f181314e82f30676fa27791ffa1cb3569e2f22aa2d52aa41a105239"
+  },
+  "19": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__19.parquet",
+   "rows": 389768,
+   "extent": [
+    -96.63264,
+    40.38505,
+    -90.16092,
+    43.50106
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 32424068,
+   "sha256": "343fbb569169b69fffaff4137d6fa7966262b84b98121b1905a91c4481c99d7f"
+  },
+  "20": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__20.parquet",
+   "rows": 150653,
+   "extent": [
+    -102.05113,
+    36.99365,
+    -94.60478,
+    40.00309
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 8984507,
+   "sha256": "746ecf05fbf6068a1a1893b72032fbf88c262cfa073371e4e0f52504737facd0"
+  },
+  "21": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__21.parquet",
+   "rows": 172497,
+   "extent": [
+    -89.35689,
+    36.49819,
+    -82.05191,
+    39.13408
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 10837801,
+   "sha256": "9b675e5dae0bc794d572e7c0c2ad77650383b5a745f4c8fe6f5438e790aa577e"
+  },
+  "22": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__22.parquet",
+   "rows": 350295,
+   "extent": [
+    -94.04354,
+    29.10356,
+    -89.3525,
+    33.02419
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 49574204,
+   "sha256": "bcd2ef97b20db72916b2c75859fc29f1ee52d8c3cbafc98b9edd826bc923002b"
+  },
+  "23": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__23.parquet",
+   "rows": 129299,
+   "extent": [
+    -71.04662,
+    43.07957,
+    -66.98001,
+    47.35997
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 6627942,
+   "sha256": "8ff63e3f5945e404a27f0e5802ea78735aa47fc440cc5109aea71072c1c2d960"
+  },
+  "24": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__24.parquet",
+   "rows": 88426,
+   "extent": [
+    -79.48712,
+    37.96464,
+    -75.05239,
+    39.72307
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 7546190,
+   "sha256": "ae840fcb5e2d6ce7d78426dbf9ba1f1c25bda27ea790ba463d07dc3c8e1722f2"
+  },
+  "25": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__25.parquet",
+   "rows": 144729,
+   "extent": [
+    -73.49727,
+    41.24406,
+    -69.93679,
+    42.8846
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 11435634,
+   "sha256": "3d5fdb1732721cbf12bbd3819b6744dee4638fb4ec0502407eaa6eebfbb1f589"
+  },
+  "26": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__26.parquet",
+   "rows": 339540,
+   "extent": [
+    -90.41437,
+    41.69647,
+    -82.42001,
+    47.47982
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 32090094,
+   "sha256": "b1c74597eebf626ee5edbe89e153127314e37de59d28397842b42379acff1a2a"
+  },
+  "27": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__27.parquet",
+   "rows": 153510,
+   "extent": [
+    -97.23778,
+    43.49921,
+    -89.58534,
+    49.33803
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 9113823,
+   "sha256": "4f254844b329413bd415f4db011392da943a45574d04f4ec80dbedae1793348f"
+  },
+  "28": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__28.parquet",
+   "rows": 76531,
+   "extent": [
+    -91.54793,
+    30.21581,
+    -88.10056,
+    34.99591
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 7767722,
+   "sha256": "4bc7879037f989afaf075b0861ef31adfe76bbb86e8581c349615ef1b96b2875"
+  },
+  "29": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__29.parquet",
+   "rows": 445537,
+   "extent": [
+    -95.65205,
+    35.99614,
+    -89.11715,
+    40.61219
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 17250029,
+   "sha256": "04c0c0f27c19ab3c1036cd883e6c206a3909dc236f24841d6213386fc17cff46"
+  },
+  "30": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__30.parquet",
+   "rows": 129360,
+   "extent": [
+    -116.04921,
+    44.47845,
+    -104.04065,
+    49.00113
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 18065373,
+   "sha256": "915de56a9cd4fe839e318b1c459956436baf43c9e0511cfab5e7685f3fd5b5d3"
+  },
+  "31": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__31.parquet",
+   "rows": 172030,
+   "extent": [
+    -104.05365,
+    39.99979,
+    -95.33118,
+    43.00111
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 22137518,
+   "sha256": "3d14de0050945ccc954cb7655cc6d88661dfe703d19f28a26ce939ff5ce4371b"
+  },
+  "32": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__32.parquet",
+   "rows": 49812,
+   "extent": [
+    -120.00573,
+    35.01367,
+    -114.04059,
+    41.99852
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 4215406,
+   "sha256": "d9c53504a33f6691b83cd60f27f1c5694d4a6eca45c1db43a3ac2274e42ffff8"
+  },
+  "33": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__33.parquet",
+   "rows": 55376,
+   "extent": [
+    -72.55431,
+    42.69732,
+    -70.71479,
+    45.25274
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 3685798,
+   "sha256": "bba3841308168ff14b488207f2bf15651d9ddf868aaf50a151a3480a2336a014"
+  },
+  "34": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__34.parquet",
+   "rows": 71654,
+   "extent": [
+    -75.52428,
+    38.93002,
+    -73.91157,
+    41.35553
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 6682261,
+   "sha256": "50ddbbdaf68a167ec985720102c9762c305b0a5bc2cd396912ae77f084928dff"
+  },
+  "35": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__35.parquet",
+   "rows": 66335,
+   "extent": [
+    -109.04926,
+    31.33336,
+    -103.00222,
+    37.00021
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 3167613,
+   "sha256": "cb18dc2c83700281cca8dc5676e2e4dc08d7f2f308ddf3a4249ad7accdc7486f"
+  },
+  "36": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__36.parquet",
+   "rows": 934482,
+   "extent": [
+    -79.76203,
+    40.49803,
+    -71.85877,
+    45.01048
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 66871936,
+   "sha256": "7f6987bc4a346dd6d6330229d7cfbf1574b614c5527cb093c9a8646e626ef336"
+  },
+  "37": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__37.parquet",
+   "rows": 196938,
+   "extent": [
+    -84.31763,
+    33.87788,
+    -75.46633,
+    36.57864
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 18956725,
+   "sha256": "d1ffbd4493a5282698ebd819626387105089868d9a3bc692a7fe34ec9a566b44"
+  },
+  "38": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__38.parquet",
+   "rows": 62777,
+   "extent": [
+    -104.04888,
+    45.93499,
+    -96.56613,
+    49.00058
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 4392380,
+   "sha256": "f5d8eba94b826da2f95f1ccbda3e7c3d76b07fa13e3c2002c05190103fe87dd3"
+  },
+  "39": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__39.parquet",
+   "rows": 165748,
+   "extent": [
+    -84.82032,
+    38.40447,
+    -80.51889,
+    41.96148
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 15231818,
+   "sha256": "6160356917b81e40e0caf6b5fba584f13587c09978736f2148696a2743776662"
+  },
+  "40": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__40.parquet",
+   "rows": 164951,
+   "extent": [
+    -103.00241,
+    33.66331,
+    -94.43219,
+    37.00225
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 8912608,
+   "sha256": "619c8fb221041949f8709d46df3e4eb9920781b35aa4d2751b3c06ade076ba2e"
+  },
+  "41": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__41.parquet",
+   "rows": 110072,
+   "extent": [
+    -124.5624,
+    41.993,
+    -116.78332,
+    46.23486
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 10411789,
+   "sha256": "46fca4aa9bf7f56cb110503f9420ce3c99cae7060b11aeb49d6aaa31ff10ea11"
+  },
+  "42": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__42.parquet",
+   "rows": 1042200,
+   "extent": [
+    -80.51938,
+    39.71987,
+    -74.69316,
+    42.26756
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 83515994,
+   "sha256": "6d50b80cebbb855f1b364b3fd4f530817da9cd25bfb53273f22793a4f9201f77"
+  },
+  "44": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__44.parquet",
+   "rows": 29748,
+   "extent": [
+    -71.85804,
+    41.15089,
+    -71.12687,
+    42.01843
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 1933928,
+   "sha256": "2374741542d9f9b4c919ebe00a4d28cdf32120847d2d08c2add0b9b461a5f910"
+  },
+  "45": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__45.parquet",
+   "rows": 271702,
+   "extent": [
+    -83.34636,
+    32.10378,
+    -78.57721,
+    35.20075
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 44103534,
+   "sha256": "5ab19f636db54ae4b8994182bfd9ca45f0360ce5270966e063088e971db3cc29"
+  },
+  "46": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__46.parquet",
+   "rows": 112438,
+   "extent": [
+    -104.05589,
+    42.48793,
+    -96.4428,
+    45.94544
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 6364543,
+   "sha256": "d5defb554784d5bdc867500572b9827a2dfc79f30dc7c92d9649e8970d30cc9c"
+  },
+  "47": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__47.parquet",
+   "rows": 111001,
+   "extent": [
+    -90.15448,
+    34.98316,
+    -81.69634,
+    36.65176
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 33843654,
+   "sha256": "2fc3ce89ec32590e6f8115f91408ced6017a1950f51c303836c6f27907dd68a3"
+  },
+  "48": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__48.parquet",
+   "rows": 512710,
+   "extent": [
+    -106.63154,
+    25.86028,
+    -93.51873,
+    36.5003
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 31102841,
+   "sha256": "51a5176ae639971420718627d83281397e2c847eafb41cb83aae3e0fcc9ebbe3"
+  },
+  "49": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__49.parquet",
+   "rows": 106762,
+   "extent": [
+    -114.05225,
+    36.99826,
+    -109.04198,
+    42.0014
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 7053963,
+   "sha256": "a7ef1dd9b9c2b22486391cad978e34bc44ec4ee1d81409054d5e6b6a069f3dc0"
+  },
+  "50": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__50.parquet",
+   "rows": 54458,
+   "extent": [
+    -73.42323,
+    42.72709,
+    -71.5017,
+    45.01635
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 3890528,
+   "sha256": "f283a9dd26542e9a9ac9f926b52ff8ff60cd5e5e65bd923515af75d714dd7bdf"
+  },
+  "51": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__51.parquet",
+   "rows": 519074,
+   "extent": [
+    -83.66214,
+    36.53939,
+    -75.3346,
+    39.44086
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 95647095,
+   "sha256": "81034ea48d0f66cd875a6d390ff404c15d1c05576f5696efa290ec0e1aac7d37"
+  },
+  "53": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__53.parquet",
+   "rows": 102309,
+   "extent": [
+    -124.66873,
+    45.55944,
+    -116.92287,
+    49.00234
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 8089199,
+   "sha256": "b5020ec562add4b7ec6047067c584174d12d82bae23c8e4175188d4e1d8f23a2"
+  },
+  "54": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__54.parquet",
+   "rows": 299202,
+   "extent": [
+    -82.64129,
+    37.20328,
+    -77.7192,
+    40.62165
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 31164829,
+   "sha256": "f75723a1c5d0d0569091fe8d1bfa154357fabc5ebd602374cdf97c3a08259217"
+  },
+  "55": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__55.parquet",
+   "rows": 213541,
+   "extent": [
+    -92.80444,
+    42.49248,
+    -86.85487,
+    46.89918
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 11887257,
+   "sha256": "0c6d55cbd2ad14901243b0189df2815b2302eeacb990b771c876de65eb04860a"
+  },
+  "56": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__56.parquet",
+   "rows": 77031,
+   "extent": [
+    -111.05566,
+    40.99394,
+    -104.05122,
+    45.00443
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 12494389,
+   "sha256": "11e2acc53672dc8d70ec6859c86d21ec2f407fadee4d620bd18bff0844ab1a5e"
+  },
+  "72": {
+   "file": "services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__72.parquet",
+   "rows": 49051,
+   "extent": [
+    -67.2687,
+    17.93557,
+    -65.26841,
+    18.51377
+   ],
+   "data_years": [
+    2024
+   ],
+   "bytes": 4164324,
+   "sha256": "72d2675fb7703aa5f6fcac9ac9c0b491f22248d49f1f3ad8de4e4055c5fdd1f9"
+  }
+ },
+ "rows_the_service_counts": 10680545
+}

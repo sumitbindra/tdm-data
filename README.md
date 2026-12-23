@@ -13,8 +13,8 @@ what the release holds:
 - [`MANIFEST.csv`](MANIFEST.csv): the files copied as published, and the
   tables, each with its size, its SHA-256 checksum, the address it was copied
   from and the date.
-- `MANIFEST.counts.csv`, on the release: the traffic counts files, as the run
-  that attached them made them.
+- [`MANIFEST.counts.csv`](MANIFEST.counts.csv): the traffic counts files, as
+  the run that attached them made them.
 
 ## What is here
 
@@ -37,7 +37,8 @@ From the Federal Highway Administration, for the whole country:
 | Traffic counts on road sections, one file a state | made here from the query service of the Highway Performance Monitoring System (HPMS) | 2024 |
 
 461 listed files, 4.29 GB, and the traffic counts: one file for each of the 50
-states, the District of Columbia and Puerto Rico, about 1 GB together.
+states, the District of Columbia and Puerto Rico, 0.97 GB together, holding
+10,680,545 counted road sections.
 
 ## Names
 
@@ -86,7 +87,8 @@ is recalculated; coordinates are kept to six decimal places.
 
 `…__states__index.json` gives each state's file, rows and extent (west, south,
 east, north), so that a reader can tell which states' files a place needs, and
-says when the files were made and when the service's data last changed.
+says when the files were made and when the service's data last changed. A copy
+of it is kept here beside the lists.
 
 `counts.py` makes these files. It asks the service for every counted section
 in stretches of the service's own row numbers, which is the one way the
@@ -132,4 +134,5 @@ as the source; their terms apply. This product uses the Census Bureau Data API
 but is not endorsed or certified by the Census Bureau.
 
 The Census files were copied on 22 December 2026, the trip data on 23 December
-2026. The index of the traffic counts says when they were made.
+2026. The traffic counts were made on 23 December 2026, from data the service
+last changed on 3 November 2026.
