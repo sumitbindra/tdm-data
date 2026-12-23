@@ -28,6 +28,13 @@ From the Census Bureau, for each of the 50 states and the District of Columbia:
 | Jobs by block, and the lookup of blocks | LEHD Origin-Destination Employment Statistics (LODES 8), workplace file, all jobs | 2022 (Michigan: 2021) |
 | Two tables of block-group figures | made here from the Census Data API: the 2020 Census (DHC) and the American Community Survey 5-year | 2020 and 2022 |
 
+From the Census Bureau, for the whole country:
+
+| Files | Published by the Census Bureau as | Data year |
+|---|---|---|
+| Workers by the county they live in and the county they work in | Residence County to Workplace County Commuting Flows, American Community Survey 5-year | 2016 to 2020 |
+| County boundaries | Cartographic boundary file, 1:500,000 | 2023 |
+
 From the Federal Highway Administration, for the whole country:
 
 | Files | Published by the Federal Highway Administration as | Data year |
@@ -36,7 +43,7 @@ From the Federal Highway Administration, for the whole country:
 | The boundaries of those zones | NextGen NHTS origin-destination zones | 2022 |
 | Traffic counts on road sections, one file a state | made here from the query service of the Highway Performance Monitoring System (HPMS) | 2024 |
 
-461 listed files, 4.29 GB, and the traffic counts: one file for each of the 50
+463 listed files, 4.30 GB, and the traffic counts: one file for each of the 50
 states, the District of Columbia and Puerto Rico, 0.97 GB together, holding
 10,680,545 counted road sections.
 
@@ -133,6 +140,6 @@ Federal Highway Administration of the Department of Transportation. Cite them
 as the source; their terms apply. This product uses the Census Bureau Data API
 but is not endorsed or certified by the Census Bureau.
 
-The Census files were copied on 22 December 2026, the trip data on 23 December
-2026. The traffic counts were made on 23 December 2026, from data the service
+The Census files of the states were copied on 22 December 2026; the trip data,
+the commuting table and the county boundaries on 23 December 2026. The traffic counts were made on 23 December 2026, from data the service
 last changed on 3 November 2026.
