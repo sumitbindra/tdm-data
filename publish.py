@@ -5,7 +5,8 @@ A file listed "as published" is fetched from the address it was published at.
 A table made from the Census Data API is taken from the tables/ folder here.
 Every file is checked against its listed size and SHA-256 checksum, and nothing
 is attached unless all of them pass. A file the release already holds as listed
-is left alone, so a run that stopped can simply be run again.
+is neither fetched nor attached again, so a run that stopped can simply be run
+again, and a run after a few files were added to the list is short.
 
 The "Publish the copy" workflow runs this (Actions tab, Run workflow). To run
 it on a computer instead:
@@ -204,10 +205,12 @@ def held_as_listed(held: dict | None, size: int, checksum: str) -> bool:
         and held.get("digest") in (None, f"sha256:{checksum}")
 
 
-def publish(hub: GitHub, tag: str, want: dict[str, tuple[Path, int, str]], pause: float = 1.0) -> str:
+def publish(hub: GitHub, tag: str, want: dict[str, tuple[Path, int, str]], pause: float = 1.0, others: bool = False) -> str:
     """Attach to the release `tag` every file of `want` (name -> file, size,
-    checksum) that it does not already hold as listed. Returns the address
-    the files are then served from."""
+    checksum) that it does not already hold as listed. Files of the release
+    that are not in `want` are left alone, and said to be there unless
+    `others` says they are expected. Returns the address the files are then
+    served from."""
     release = hub.release(tag)
     held = hub.files(release)
     todo = [name for name in sorted(want) if not held_as_listed(held.get(name), *want[name][1:])]
@@ -235,8 +238,8 @@ def publish(hub: GitHub, tag: str, want: dict[str, tuple[Path, int, str]], pause
     if short:
         raise RuntimeError(f"{len(short)} file(s) are not on the release as listed: {', '.join(short[:10])}")
     other = sorted(set(held) - set(want))
-    if other:
-        say(f"[release] also there, and not in the list (left alone): {', '.join(other[:10])}")
+    if other and not others:
+        say(f"[release] also there, and not in this list (left alone): {len(other)} files, such as {other[0]}")
     return release["html_url"].replace("/releases/tag/", "/releases/download/")
 
 
@@ -249,20 +252,28 @@ def main() -> None:
 
     with open(MANIFEST, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    wrong = gather(rows, asked.folder)
+    hub, fetched = None, rows
+    if not asked.no_upload:
+        repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        if not repo or not token:
+            sys.exit("To attach the files, set GITHUB_REPOSITORY (owner/name) and GH_TOKEN (a token that may write to it).")
+        hub = GitHub(repo, token)
+        # what the release already holds as listed was checked when it was attached: only the rest is fetched
+        held = hub.files(hub.release(asked.tag))
+        fetched = [row for row in rows if not held_as_listed(held.get(row["file"]), int(row["bytes"]), row["sha256"])]
+        say(f"[release] {asked.tag} holds {len(rows) - len(fetched)} of the {len(rows)} listed files as listed; "
+            f"{len(fetched)} to fetch and check")
+    wrong = gather(fetched, asked.folder) if fetched else []
     if wrong:
-        sys.exit(f"{len(wrong)} of {len(rows)} files could not be had or are not as listed, so nothing was attached: "
+        sys.exit(f"{len(wrong)} of {len(fetched)} files could not be had or are not as listed, so nothing was attached: "
                  f"{', '.join(wrong[:10])}")
-    say(f"[fetch] all {len(rows)} files are as listed ({sum(int(row['bytes']) for row in rows) / 1e9:.2f} GB)")
-    if asked.no_upload:
+    say(f"[fetch] all {len(fetched)} files fetched are as listed ({sum(int(row['bytes']) for row in fetched) / 1e9:.2f} GB)")
+    if hub is None:
         return
 
-    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not repo or not token:
-        sys.exit("To attach the files, set GITHUB_REPOSITORY (owner/name) and GH_TOKEN (a token that may write to it).")
     want = {row["file"]: (asked.folder / row["file"], int(row["bytes"]), row["sha256"]) for row in rows}
     want[MANIFEST.name] = (MANIFEST, MANIFEST.stat().st_size, sha256(MANIFEST))
-    address = publish(GitHub(repo, token), asked.tag, want)
+    address = publish(hub, asked.tag, want)
     say(f"[release] {asked.tag} holds all {len(want)} files as listed. They are served from {address}/<file name>")
 
 

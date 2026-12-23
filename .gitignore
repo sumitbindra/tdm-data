@@ -1,2 +1,4 @@
 copy/
+counts/
+.venv/
 __pycache__/

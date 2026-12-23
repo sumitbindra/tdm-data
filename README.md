@@ -1,17 +1,24 @@
 # tdm-data
 
-Copies of public files from the U.S. Census Bureau, kept in one place so that
-software that builds travel-model regions can fetch them dependably.
+Copies of public data from U.S. federal agencies, kept in one place so that
+software that builds travel-model regions can fetch them dependably: files of
+the Census Bureau, and trip data and traffic counts of the Federal Highway
+Administration.
 
 The files are attached to the release
 [`acs2022`](https://github.com/sumitbindra/tdm-data/releases/tag/acs2022). Only
-the small tables made here are also in the git tree (`tables/`).
-[`MANIFEST.csv`](MANIFEST.csv) lists every file with its size, its SHA-256
-checksum, the address it was copied from and the date.
+the small tables made here are also in the git tree (`tables/`). Two lists say
+what the release holds:
+
+- [`MANIFEST.csv`](MANIFEST.csv): the files copied as published, and the
+  tables, each with its size, its SHA-256 checksum, the address it was copied
+  from and the date.
+- `MANIFEST.counts.csv`, on the release: the traffic counts files, as the run
+  that attached them made them.
 
 ## What is here
 
-For each of the 50 states and the District of Columbia:
+From the Census Bureau, for each of the 50 states and the District of Columbia:
 
 | Files | Published by the Census Bureau as | Data year |
 |---|---|---|
@@ -21,7 +28,16 @@ For each of the 50 states and the District of Columbia:
 | Jobs by block, and the lookup of blocks | LEHD Origin-Destination Employment Statistics (LODES 8), workplace file, all jobs | 2022 (Michigan: 2021) |
 | Two tables of block-group figures | made here from the Census Data API: the 2020 Census (DHC) and the American Community Survey 5-year | 2020 and 2022 |
 
-458 files, 4.25 GB.
+From the Federal Highway Administration, for the whole country:
+
+| Files | Published by the Federal Highway Administration as | Data year |
+|---|---|---|
+| Trips between 583 zones in a year, by people and by trucks, each with its dictionary | NextGen NHTS origin-destination data | 2022 |
+| The boundaries of those zones | NextGen NHTS origin-destination zones | 2022 |
+| Traffic counts on road sections, one file a state | made here from the query service of the Highway Performance Monitoring System (HPMS) | 2024 |
+
+461 listed files, 4.29 GB, and the traffic counts: one file for each of the 50
+states, the District of Columbia and Puerto Rico, about 1 GB together.
 
 ## Names
 
@@ -34,7 +50,7 @@ is here as
 
     https://github.com/sumitbindra/tdm-data/releases/download/acs2022/www2.census.gov__geo__tiger__TIGER2023__BG__tl_2023_08_bg.zip
 
-The files copied from the Census Bureau are byte for byte as published.
+The files copied from their publishers are byte for byte as published.
 
 ## The tables made here
 
@@ -45,30 +61,75 @@ number). `GEOID` is the block group's code. Every other column is one count,
 under the Census Bureau's own code for it, as the Data API returned it (a count
 the API left empty is written 0). Nothing is recalculated.
 
+## The traffic counts made here
+
+`services.arcgis.com__xOi1kZaI0eWDREZv__arcgis__rest__services__HPMS_National_Current__FeatureServer__0__states__<state>.parquet`
+holds one row for every road section of a state that has a daily traffic
+count, as the U.S. Department of Transportation's HPMS service gave it on the
+day the file was made. The columns keep the service's own names, in small
+letters:
+
+| Columns | What they are |
+|---|---|
+| `data_year`, `state_id`, `county_id` | the year the state reported for, and the state's and county's numbers |
+| `route_id`, `begin_point`, `end_point` | the state's own route, and the section's mileposts on it |
+| `f_system`, `facility_type`, `nhs`, `urban_id` | the kind of road |
+| `routenumber`, `routename`, `routesigning`, `routequalifier` | the route as it is signed |
+| `through_lanes`, `speed_limit`, `access_control` | lanes, speed limit and access |
+| `aadt`, `aadt_vd` | vehicles a day, averaged over the year, and the date of that count |
+| `aadt_single_unit`, `aadt_combination` | single-unit trucks and combination trucks a day |
+| `k_factor`, `dir_factor` | the design hour's traffic as a percentage of the day's, and the percentage of that hour's traffic in the busier direction |
+| `geometry` | the section's line, in longitude and latitude |
+
+The files are GeoParquet. A section without a daily count is left out. Nothing
+is recalculated; coordinates are kept to six decimal places.
+
+`…__states__index.json` gives each state's file, rows and extent (west, south,
+east, north), so that a reader can tell which states' files a place needs, and
+says when the files were made and when the service's data last changed.
+
+`counts.py` makes these files. It asks the service for every counted section
+in stretches of the service's own row numbers, which is the one way the
+service answers quickly and for every state, and checks that it wrote as many
+sections as the service says it has. These files cannot be checked against a
+publisher's file, so `MANIFEST.counts.csv` lists them as the run made them.
+
 ## How the release is made
 
-`publish.py` fetches every file listed in `MANIFEST.csv` from the address the
-Census Bureau publishes it at, takes the tables from `tables/`, checks each
-file against its listed size and checksum, and attaches the files to the
-release. Nothing is attached unless every file passes.
+The workflow "Publish the copy" does it: Actions tab, Publish the copy, Run
+workflow. It can be run again at any time.
 
-The workflow "Publish the copy" runs it: Actions tab, Publish the copy, Run
-workflow. It can be run again at any time. A file the release already holds as
-listed is left alone.
+1. `publish.py` fetches every file listed in `MANIFEST.csv` from the address
+   it is published at, takes the tables from `tables/`, checks each file
+   against its listed size and checksum, and attaches the files to the
+   release. Nothing is attached unless every file passes. A file the release
+   already holds as listed is neither fetched nor attached again.
+2. `counts.py` makes the traffic counts files and attaches them, unless the
+   release already holds them. Tick "Make the traffic counts again" to renew
+   them. It takes about an hour.
 
-To check the files yourself without attaching anything, run
+To check the listed files yourself without attaching anything, run
 `python publish.py --no-upload`. It needs Python 3.9 or later and nothing else.
+`python counts.py --no-upload` makes the counts files only; it needs `pyarrow`.
 
 ## Gaps
 
 - Alaska has no jobs file: the Census Bureau publishes none for Alaska for
   2017 to 2022.
-- Puerto Rico and the island territories are not included.
+- Puerto Rico has traffic counts and none of the Census files. The island
+  territories are not included.
+- The trip data's zones are whole metropolitan areas and the rest of each
+  state, not counties.
+- A traffic count is as the state reported it. Many are older than the data
+  year (`aadt_vd` says of when), and truck counts are missing on many smaller
+  roads.
 
 ## Source
 
-Everything here comes from the U.S. Census Bureau. Cite the Census Bureau as
-the source; its terms apply. This product uses the Census Bureau Data API but
-is not endorsed or certified by the Census Bureau.
+Everything here comes from U.S. federal agencies: the Census Bureau, and the
+Federal Highway Administration of the Department of Transportation. Cite them
+as the source; their terms apply. This product uses the Census Bureau Data API
+but is not endorsed or certified by the Census Bureau.
 
-Copied on 22 December 2026.
+The Census files were copied on 22 December 2026, the trip data on 23 December
+2026. The index of the traffic counts says when they were made.

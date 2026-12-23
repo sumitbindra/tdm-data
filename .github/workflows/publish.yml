@@ -2,11 +2,13 @@ name: Publish the copy
 
 # Run by hand: Actions tab, "Publish the copy", Run workflow.
 #
-# Fetches every file listed in MANIFEST.csv from the address the Census Bureau
-# publishes it at, checks each against its listed size and checksum, and
-# attaches them to the release. Nothing is attached unless every file passes.
-# A file the release already holds as listed is left alone, so a run that
-# stopped can simply be run again.
+# 1. Fetches every file listed in MANIFEST.csv from the address it is
+#    published at, checks each against its listed size and checksum, and
+#    attaches them to the release. Nothing is attached unless every file
+#    passes. A file the release already holds as listed is neither fetched
+#    nor attached again, so a run that stopped can simply be run again.
+# 2. Makes the traffic counts files from the U.S. DOT's count service and
+#    attaches them, unless the release already holds them.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +16,10 @@ on:
         description: The release the files are attached to
         required: true
         default: acs2022
+      counts_again:
+        description: Make the traffic counts again, even if the release holds them
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,15 +29,25 @@ concurrency: publish
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - name: Get this repository's files
         run: |
           git init -q .
           git fetch -q --depth 1 "https://github.com/${GITHUB_REPOSITORY}" "${GITHUB_SHA}"
           git checkout -q FETCH_HEAD
-      - name: Fetch, check and attach the files
+      - name: Fetch, check and attach the listed files
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: python3 publish.py --tag "$TAG"
+      - name: Make and attach the traffic counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          AGAIN: ${{ inputs.counts_again }}
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet pyarrow==24.0.0
+          if [ "$AGAIN" = "true" ]; then again=--again; else again=; fi
+          .venv/bin/python counts.py --tag "$TAG" $again
