@@ -47,7 +47,8 @@ jobs:
           TAG: ${{ inputs.tag }}
           AGAIN: ${{ inputs.counts_again }}
         run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install --quiet pyarrow==24.0.0
+          # pyarrow in an environment of its own; where this machine cannot make one, beside the system's Python
+          if python3 -m venv .venv; then py=.venv/bin/python; else py=python3; export PIP_BREAK_SYSTEM_PACKAGES=1; fi
+          $py -m pip install --quiet pyarrow==24.0.0
           if [ "$AGAIN" = "true" ]; then again=--again; else again=; fi
-          .venv/bin/python counts.py --tag "$TAG" $again
+          $py counts.py --tag "$TAG" $again
