@@ -27,6 +27,7 @@ From the Census Bureau, for each of the 50 states and the District of Columbia:
 | A sample of households and of people | American Community Survey 5-year Public Use Microdata Sample | 2022 (2018 to 2022) |
 | Jobs by block, and the lookup of blocks | LEHD Origin-Destination Employment Statistics (LODES 8), workplace file, all jobs | 2022 (Michigan: 2021) |
 | Two tables of block-group figures | made here from the Census Data API: the 2020 Census (DHC) and the American Community Survey 5-year | 2020 and 2022 |
+| A table of the households in each census block | made here from the Census Data API: the 2020 Census (DHC) | 2020 |
 
 From the Census Bureau, for the whole country:
 
@@ -43,7 +44,7 @@ From the Federal Highway Administration, for the whole country:
 | The boundaries of those zones | NextGen NHTS origin-destination zones | 2022 |
 | Traffic counts on road sections, one file a state | made here from the query service of the Highway Performance Monitoring System (HPMS) | 2024 |
 
-463 listed files, 4.30 GB, and the traffic counts: one file for each of the 50
+514 listed files, 4.33 GB, and the traffic counts: one file for each of the 50
 states, the District of Columbia and Puerto Rico, 0.97 GB together, holding
 10,680,545 counted road sections.
 
@@ -68,6 +69,13 @@ row for every block group of a state (`<state>` is the state's two-digit
 number). `GEOID` is the block group's code. Every other column is one count,
 under the Census Bureau's own code for it, as the Data API returned it (a count
 the API left empty is written 0). Nothing is recalculated.
+
+`api.census.gov__data__2020__dec__dhc__blocks__<state>.csv.gz` holds one row
+for every census block of a state: 8,132,968 blocks in all. `GEOID` is the
+block's 15-digit code, and `H3_002N` the households in it (occupied housing
+units) in the 2020 Census, as the Data API returned it. In every state the
+blocks of a block group add up to that block group's `H3_002N` in the table
+above.
 
 ## The traffic counts made here
 
